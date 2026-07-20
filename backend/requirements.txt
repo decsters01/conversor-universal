@@ -1,0 +1,35 @@
+# Conversor Universal - Backend Dependencies
+
+# Web Framework
+fastapi>=0.139.0
+uvicorn[standard]>=0.51.0
+python-multipart>=0.0.32
+
+# Data Validation
+pydantic>=2.13.4
+pydantic-settings>=2.14.2
+
+# Video/Audio Conversion
+ffmpeg-python>=0.2.0
+
+# Audio Transcription (Portuguese) — local Whisper (tiny by default)
+faster-whisper>=1.1.0
+
+# PDF Processing
+pdfplumber>=0.11.10
+pypdf2>=3.0.1
+
+# WebSocket Support
+websockets>=16.1
+
+# Utilities
+python-dotenv>=1.2.2
+aiofiles>=25.1.0
+
+# HTTP Client
+httpx>=0.28.1
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+pytest-asyncio>=0.23.0

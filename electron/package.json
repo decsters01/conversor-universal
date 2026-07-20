@@ -1,0 +1,68 @@
+{
+  "name": "conversor-universal-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shell Electron do Conversor Universal (desktop Windows)",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "prepare:resources": "powershell -NoProfile -ExecutionPolicy Bypass -File ../scripts/prepare-installer-resources.ps1",
+    "verify:staging": "powershell -NoProfile -ExecutionPolicy Bypass -File ../scripts/verify-installer-contents.ps1",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.conversor.universal",
+    "productName": "Conversor Universal",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../staging/python",
+        "to": "python",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "../staging/ffmpeg",
+        "to": "ffmpeg",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "../staging/whisper",
+        "to": "whisper",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "../staging/backend",
+        "to": "backend",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "../staging/frontend",
+        "to": "frontend",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "${productName}-Setup-${version}.${ext}",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  }
+}

@@ -1,0 +1,105 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+.env
+
+# Build outputs
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temp files
+temp/
+*.tmp
+*.bak
+
+# Coverage
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+
+# Python
+*.egg
+dist/
+build/
+
+# pytest
+.pytest_cache/
+
+# mypy
+.mypy_cache/
+
+# Docker
+.docker/
+
+# Spec Kit (keep specs but not generated files)
+.specify/memory/
+.specify/extensions/
+
+# Frontend build
+frontend/build/
+frontend/dist/
+
+# Installer staging (Python embed, FFmpeg, Whisper, copies)
+staging/
+
+# Backend output
+backend/output/
+backend/temp/
+backend/logs/
+
+# Test output / mídia de teste (não versionar)
+test-output*/
+test-input/
+test_input/
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.wmv
+
+# Arquivos pessoais / sensíveis (não versionar)
+*.rdp
+*.pdf
+*.exe
+*.ex5
+CNH*
+fatura*
+SOLICITAR*
+
+# Imagens soltas na raiz (não fazem parte do produto)
+/1.png
+/qqq.png
+/qqqq.pdf
+/funded next.png
+/Gemini_Generated_Image_*.png
+
+# Electron build artifacts
+electron/dist/
+electron/node_modules/
+
+# Staging de instalador (binários grandes)
+staging/**

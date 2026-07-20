@@ -1,0 +1,39 @@
+# electron-builder config (mirrored in package.json "build")
+appId: com.conversor.universal
+productName: Conversor Universal
+directories:
+  output: dist
+files:
+  - src/**/*
+  - package.json
+extraResources:
+  - from: ../staging/python
+    to: python
+    filter:
+      - "**/*"
+  - from: ../staging/ffmpeg
+    to: ffmpeg
+    filter:
+      - "**/*"
+  - from: ../staging/whisper
+    to: whisper
+    filter:
+      - "**/*"
+  - from: ../staging/backend
+    to: backend
+    filter:
+      - "**/*"
+  - from: ../staging/frontend
+    to: frontend
+    filter:
+      - "**/*"
+win:
+  target:
+    - nsis
+  artifactName: ${productName}-Setup-${version}.${ext}
+  # Evita winCodeSign/rcedit (falha sem Developer Mode / symlink privilege no Windows).
+  # Sem code signing nesta feature (plan D6).
+  signAndEditExecutable: false
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
