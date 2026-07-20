@@ -55,9 +55,9 @@ build/
 # Docker
 .docker/
 
-# Spec Kit (keep specs but not generated files)
-.specify/memory/
-.specify/extensions/
+# Cursor e Spec Kit — uso local apenas (não publicar)
+.cursor/
+.specify/
 
 # Frontend build
 frontend/build/
@@ -103,3 +103,7 @@ electron/node_modules/
 
 # Staging de instalador (binários grandes)
 staging/**
+
+# Specs Spec Kit (local)
+specs/
+

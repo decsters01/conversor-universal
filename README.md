@@ -23,8 +23,6 @@ Quando precisa, usa conversão em cadeia (ex.: vídeo → áudio → texto).
 | App **desktop Electron** (Windows, backend em `127.0.0.1`) | Funciona |
 | UI web React em desenvolvimento (`localhost:3000`) | Funciona |
 
-> Desenvolvimento orientado por **Spec Kit**: veja a pasta [`specs/`](specs/).
-
 ---
 
 ## Formatos suportados
@@ -194,7 +192,7 @@ Base: `http://localhost:8000/api/v1`
 | `GET` | `/conversions/{id}/download` | Download ZIP |
 | `WS` | `/ws/conversions/{id}` | Progresso ao vivo |
 
-Contrato completo: [`specs/001-conversor-universal/contracts/api-contract.md`](specs/001-conversor-universal/contracts/api-contract.md)
+Com o backend no ar, a documentação interativa fica em [http://localhost:8000/docs](http://localhost:8000/docs).
 
 ---
 
@@ -219,7 +217,6 @@ backend/     # FastAPI, pipeline, conversores
 frontend/    # React + TypeScript
 electron/    # App desktop Windows
 scripts/     # Setup, bundling, instalador
-specs/       # Spec Kit (requisitos, planos, tarefas)
 ```
 
 ---
@@ -230,14 +227,6 @@ specs/       # Spec Kit (requisitos, planos, tarefas)
 - Até **100 arquivos** por lote; até **1 GB** por arquivo
 - Sem DRM / PDF com senha (sem a senha)
 - Na primeira execução pode baixar modelos (Whisper / OCR)
-
----
-
-## Spec Kit
-
-Este projeto usa [Spec Kit](https://github.com/github/spec-kit). Artefatos em [`specs/001-conversor-universal/`](specs/001-conversor-universal/).
-
-Fluxo: `/speckit-specify` → `/speckit-plan` → `/speckit-tasks` → `/speckit-implement`
 
 ---
 
